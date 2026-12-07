@@ -1,39 +1,47 @@
+# Orchis KDE (Plasma 6.8 / Wayland)
 
-Orchis kde is a materia Design theme for KDE Plasma desktop.
+Orchis Material Design theme tuned for **KDE Plasma 6.8+ on Fedora KDE (Wayland)** using 100% native KDE window decorations (**Breeze**), native Plasma panels & widgets, **Kvantum** (Qt6) with Wayland blur/fractional-scaling translucency, and **Papirus** icons.
 
-In this repository you'll find:
+Included components:
+- Kvantum Themes (`Orchis` / `OrchisDark` translucent+blur, `Orchis-solid` / `Orchis-solidDark` opaque)
+- Plasma Color Schemes (`Orchis`, `OrchisDark`) harmonized with Breeze titlebars, Kirigami/QML, and Kvantum
+- Plasma 6 Styles (`Orchis`, `Orchis-dark`) with `BlurBehindEffect`, `AdaptiveTransparency`, flat edge-to-edge top bar, and rounded floating dock
+- Plasma 6 Global Themes (`com.github.vinceliuice.Orchis`, `com.github.vinceliuice.Orchis-dark`) with native top Global Menu bar + bottom floating dock
+- Wallpaper (`Orchis`)
 
-- Aurorae Themes
-- Kvantum Themes
-- Plasma Color Schemes
-- Plasma Desktop Themes
-- Plasma Look-and-Feel Themes
+## Installation (User)
 
-## Installation
-
-```sh
+```bash
+sudo dnf install kvantum papirus-icon-theme
 ./install.sh
 ```
 
-## Recommendations
+`./install.sh` automatically purges any previous Orchis files/overrides (`Aurorae`, `Kvantum` `#` overrides, old `desktoptheme/icons`, stale Plasma SVG caches), resets stale `Aurorae`/`Vimix`/`Tela-circle` keys in `kwinrc`/`kcminputrc`/`kdeglobals` via `kwriteconfig6`, rebuilds `ksycoca6`, and sets `theme=Orchis` in `~/.config/Kvantum/kvantum.kvconfig`.
 
-- For better looking please use this pack with [Kvantum engine](https://github.com/tsujan/Kvantum/tree/master/Kvantum).
+To completely remove Orchis later:
 
-  Run `kvantummanager` to choose and apply **ChromeOS** theme.
+```bash
+./install.sh --uninstall
+```
 
-- Install [Tela circle icon theme](https://github.com/vinceliuice/Tela-circle-icon-theme) for a more consistent and beautiful experience.
+## Activation (Fedora 45 / KDE Plasma 6.8)
 
-## Donate
+Via **System Settings**:
+1. Open **System Settings → Colors & Themes → Global Theme**.
+2. Select **`Orchis-dark`** (or **`Orchis`**), check **Appearance and theme settings** and **Desktop and window layout**, and click **Apply**.
+3. Log out and back in (or reload KWin & Plasma Shell below) so KWin blur and Qt6 apps pick up the updated style cleanly.
 
-If you like my project, you can donate at:
+Or apply and reload immediately via terminal:
 
-<span class="paypal"><a href="https://www.paypal.me/vinceliuice" title="Donate to this project using Paypal"><img src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" alt="PayPal donate button" /></a></span>
+```bash
+# For Dark theme (use com.github.vinceliuice.Orchis for Light):
+plasma-apply-lookandfeel --apply com.github.vinceliuice.Orchis-dark --resetLayout
+qdbus-qt6 org.kde.KWin /KWin reconfigure
+systemctl --user restart plasma-plasmashell
+```
+
+*(Optional)* If you prefer opaque application windows without Kvantum translucency, open `kvantummanager` → **Change/Delete Theme** → select **`Orchis-solid`** (or **`Orchis-solidDark`**).
 
 ## License
 
 GNU GPL v3
-
-## preview
-
-![1](plasma/look-and-feel/com.github.vinceliuice.Orchis/contents/previews/fullscreenpreview.jpg)
-![2](plasma/look-and-feel/com.github.vinceliuice.Orchis-dark/contents/previews/fullscreenpreview.jpg)
